@@ -227,6 +227,7 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgba(27,24,21,0.08);
 }
+.exp-media-link { display: block; }
 .exp-media {
   height: 160px;
   width: 100%;
@@ -234,12 +235,148 @@ a { color: inherit; text-decoration: none; }
   display: block;
   background: var(--paper-dim);
 }
-.exp-card h3, .exp-card p { padding-left: 20px; padding-right: 20px; }
+.exp-card h3, .exp-card > p { padding-left: 20px; padding-right: 20px; }
 .exp-card h3 { margin-top: 20px; }
-.exp-card p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 20px; }
+.exp-card h3 a:hover { color: var(--accent); }
+.exp-card > p { color: var(--ink-soft); font-size: 0.94rem; margin-bottom: 16px; }
+
+.exp-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 20px;
+  gap: 12px;
+}
+.exp-duration { color: var(--ink-soft); font-size: 0.85rem; }
+.exp-price {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+
+.exp-includes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.exp-includes li {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  padding-left: 16px;
+  position: relative;
+}
+.exp-includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.exp-transport {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-bottom: 16px;
+}
 
 .exp-note { margin-top: 32px; color: var(--ink-soft); font-size: 0.95rem; }
 .exp-note a { color: var(--accent); font-weight: 600; }
+
+/* Experience detail page */
+.exp-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+.exp-back:hover { color: var(--accent); }
+
+.exp-detail-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 56px;
+}
+.exp-detail-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px rgba(27,24,21,0.12);
+}
+.exp-detail-price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+
+.exp-detail-overview {
+  max-width: 720px;
+  padding-bottom: 40px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+}
+.exp-detail-overview h3 { font-size: 1rem; margin-bottom: 12px; }
+.exp-detail-overview p { color: var(--ink-soft); margin-bottom: 0; }
+
+.exp-evening-option {
+  max-width: 720px;
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+.exp-evening-option h3 { font-size: 1rem; margin-bottom: 12px; }
+.exp-evening-note { color: var(--ink-soft); margin-bottom: 24px; }
+
+.exp-detail-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 56px;
+}
+.exp-detail-body h3 { font-size: 1rem; margin-bottom: 16px; }
+.exp-detail-body .exp-includes { margin-bottom: 28px; }
+.exp-detail-body .exp-includes li { font-size: 0.95rem; }
+
+.exp-timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.exp-timeline li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 16px;
+}
+.exp-timeline-time {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold);
+  padding-top: 2px;
+}
+.exp-timeline-title {
+  font-weight: 600;
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+}
+.exp-timeline-description {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  margin: 0;
+}
 
 /* Testimonials */
 .testimonial-grid {
@@ -394,6 +531,9 @@ a { color: inherit; text-decoration: none; }
   .corp-media { min-height: 220px; order: -1; }
   .contact-grid { grid-template-columns: 1fr; }
   .testimonial-grid { grid-template-columns: 1fr; }
+  .exp-detail-grid { grid-template-columns: 1fr; }
+  .exp-detail-media { order: -1; }
+  .exp-detail-body { grid-template-columns: 1fr; gap: 32px; }
 }
 
 @media (max-width: 640px) {

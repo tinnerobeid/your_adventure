@@ -1,0 +1,9 @@
+{
+  "name": "your-adventure-repo",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix your_adventures",
+    "build": "npm run build --prefix your_adventures",
+    "preview": "npm run preview --prefix your_adventures"
+  }
+}

@@ -25,7 +25,13 @@ export default function ExperienceDetail() {
         <Link to="/#experiences" className="exp-back">← Back to all experiences</Link>
 
         <div className="exp-detail-grid">
-          <img className="exp-detail-media" src={exp.img} alt={exp.alt} loading="lazy" />
+          {exp.img ? (
+            <img className="exp-detail-media" src={exp.img} alt={exp.alt} loading="lazy" />
+          ) : (
+            <span className="exp-detail-media exp-media-placeholder" aria-hidden="true">
+              <span>Photo coming soon</span>
+            </span>
+          )}
 
           <div>
             <p className="eyebrow">{exp.duration}</p>
@@ -33,13 +39,25 @@ export default function ExperienceDetail() {
             <p className="section-lead">{exp.text}</p>
             <p className="exp-detail-price">{exp.price}</p>
 
+            {exp.highlights && (
+              <ul className="exp-highlights">
+                {exp.highlights.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {exp.groupSize && (
+              <p className="exp-group-size">Recommended group size: {exp.groupSize}</p>
+            )}
+
             <a
               className="btn btn-primary"
               href={whatsappLink(exp.title)}
               target="_blank"
               rel="noopener"
             >
-              Enquire on WhatsApp
+              Book on WhatsApp
             </a>
           </div>
         </div>
@@ -72,6 +90,17 @@ export default function ExperienceDetail() {
                 <li key={item}>{item}</li>
               ))}
             </ul>
+
+            {exp.excludes && (
+              <>
+                <h3>Not included</h3>
+                <ul className="exp-excludes">
+                  {exp.excludes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
 
             <h3>Transport</h3>
             <p className="exp-transport">{exp.transport}</p>

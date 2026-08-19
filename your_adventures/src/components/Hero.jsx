@@ -1,6 +1,9 @@
+import HeroSlideshow from "./HeroSlideshow.jsx";
+
 export default function Hero() {
   return (
     <section className="hero">
+      <HeroSlideshow />
       <div className="container hero-grid">
         <div className="hero-inner">
           <h1>
@@ -15,17 +18,11 @@ export default function Hero() {
               rel="noopener"
               className="btn btn-primary"
             >
-              Enquire on WhatsApp
+              Book on WhatsApp
             </a>
             <a href="#experiences" className="btn btn-ghost">See Experiences</a>
           </div>
         </div>
-        <img
-          className="hero-media"
-          src="/images/caption2.jpg"
-          alt="Canoeing on Lake Duluti with a local guide"
-          loading="lazy"
-        />
       </div>
     </section>
   );

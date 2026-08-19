@@ -10,7 +10,7 @@ export default function Header() {
     <header className="site-header" id="top">
       <nav className="nav container">
         <Link to="/" className="logo">
-          Your<span>Adventure</span>
+          Yours<span>Adventures</span>
         </Link>
         <button
           className="nav-toggle"
@@ -40,7 +40,7 @@ export default function Header() {
             <Link to="/#contact" onClick={closeMenu}>Contact</Link>
           </li>
         </ul>
-        <Link to="/#contact" className="btn btn-small nav-cta">Enquire</Link>
+        <Link to="/#contact" className="btn btn-primary btn-small nav-cta">Book with Us</Link>
       </nav>
     </header>
   );

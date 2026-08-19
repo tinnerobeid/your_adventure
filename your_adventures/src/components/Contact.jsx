@@ -27,7 +27,7 @@ export default function Contact() {
             src="/assets/whatsapp-qr.svg"
             width="140"
             height="140"
-            alt="QR code linking to Your Adventure on WhatsApp"
+            alt="QR code linking to Your Adventures on WhatsApp"
             loading="lazy"
           />
           <div>

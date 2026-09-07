@@ -12,7 +12,11 @@ function ExperienceCard({ exp }) {
             <span>Photo coming soon</span>
           </span>
         )}
-        {exp.badge && <span className="exp-badge">{exp.badge}</span>}
+        {exp.badge && (
+          <span className={`exp-badge${exp.badge === "Hidden Gem" ? " exp-badge-gem" : ""}`}>
+            {exp.badge}
+          </span>
+        )}
       </Link>
       <h3>
         <Link to={`/experiences/${exp.slug}`}>{exp.title}</Link>

@@ -159,6 +159,7 @@ export const experiences = [
   {
     slug: "napuru-waterfalls",
     category: "Hidden Gems",
+    badge: "Hidden Gem",
     // TODO: confirm exact location, drive time, and access details before publishing —
     // written generically since this spot hasn't been fully scouted/verified yet.
     img: "/images/napuru.jpg",
@@ -469,6 +470,7 @@ export const experiences = [
   {
     slug: "mto-wa-mbu-hidden-gems",
     category: "Hidden Gems",
+    badge: "Hidden Gem",
     img: "/images/Mto_wa_mbu.jpeg",
     alt: "A guided group walking a forest path in Mto wa Mbu",
     title: "Explore Mto wa Mbu — Hidden Gems",

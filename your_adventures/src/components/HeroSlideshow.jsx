@@ -1,9 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 
-// NOTE: these are raw phone/drone exports (some 10-30MB). At most two of them
-// are ever mounted at once (current + the one silently preloading next), but
-// for real production these should be compressed (e.g. to short, sub-3MB
-// .mp4/.webm loops) before launch.
 const slides = [
   { type: "video", src: "/images/IMG_8993.MP4" },
   { type: "image", src: "/images/IMG_8998.PNG", alt: "Chemka Hot Springs from above" },
@@ -16,7 +12,6 @@ const SLIDE_DURATION = 6000;
 const MAX_PRELOAD_WAIT = 4000;
 
 export default function HeroSlideshow() {
-  // layers[0] / layers[1] each hold a slide index; activeLayer says which one is visible.
   const [layers, setLayers] = useState([0, 1 % slides.length]);
   const [activeLayer, setActiveLayer] = useState(0);
   const nextUpRef = useRef(2 % slides.length);
@@ -41,8 +36,6 @@ export default function HeroSlideshow() {
   }, [activeLayer]);
 
   useEffect(() => {
-    // Once a layer becomes active, start preloading the slide after next into
-    // the now-hidden layer, so it has the full slide duration to buffer.
     const hiddenLayer = activeLayer === 0 ? 1 : 0;
     setLayers((prev) => {
       if (prev[hiddenLayer] === nextUpRef.current) return prev;
@@ -51,7 +44,7 @@ export default function HeroSlideshow() {
       return updated;
     });
     nextUpRef.current = (nextUpRef.current + 1) % slides.length;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, [activeLayer]);
 
   const jumpTo = (slideIndex) => {

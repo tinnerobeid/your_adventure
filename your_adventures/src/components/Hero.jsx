@@ -7,9 +7,7 @@ export default function Hero() {
       <div className="container hero-grid">
         <div className="hero-inner">
           <h1>
-            A curated concierge for the <em>real</em> Arusha.
-            <br />
-            That&apos;s the only kind of Tanzania we show you.
+           Discover Arusha differently.
           </h1>
           <div className="hero-actions">
             <a

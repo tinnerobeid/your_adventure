@@ -42,7 +42,7 @@ export default function Experiences() {
         <h2>A small set of experiences we personally vouch for</h2>
         <p className="section-lead">
           We&apos;d rather do ten things brilliantly than a hundred things averagely. This list grows as we prove
-          each one out. Prices shown are starting rates — we confirm an exact quote once we know your dates and
+          each one out. Prices shown are starting rates. We confirm an exact quote once we know your dates and
           group size.
         </p>
 
